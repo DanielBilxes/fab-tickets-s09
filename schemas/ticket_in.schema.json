@@ -1,0 +1,8 @@
+{
+  "required": ["ticket_id", "canal", "texto"],
+  "types": {
+    "ticket_id": "str",
+    "canal": "str",
+    "texto": "str"
+  }
+}

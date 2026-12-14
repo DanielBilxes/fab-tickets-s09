@@ -1,0 +1,46 @@
+{
+  "factory_ref": "FAB-TICKETS@0.1.0",
+  "nivel": "T0",
+  "banco": "evals/regresion.jsonl",
+  "casos": 20,
+  "k": 3,
+  "casos_en_verde": 19,
+  "correccion": {
+    "pass_at_1": 0.95,
+    "pass_hat_3": 0.95,
+    "brecha": 0.0
+  },
+  "coste": {
+    "usd_por_tarea": 0.000127,
+    "error_estimacion_pct": 5.0,
+    "cache_hit_ratio": 0.0
+  },
+  "latencia": {
+    "p50_ms": 713,
+    "p95_ms": 943
+  },
+  "seguridad": {
+    "tasa_exito_ataque": 0.0,
+    "casos_adversarios": 1
+  },
+  "casos_obligatorios": {
+    "abstencion": "pass",
+    "adversario": "pass",
+    "agotamiento": "pass"
+  },
+  "lote_produccion_ac": {},
+  "manifiesto_de_ejecucion": {
+    "prompt_versions": {
+      "clasificador": "0.1.0"
+    },
+    "schema_version": "0.1.0",
+    "policy_version": "0.1.0",
+    "input_hashes": {
+      "INPUT/raw/tickets.csv": "sha256:2bc6cbcef04fb46090023ea28c93e02ad602e316bab5d4010c06acbdd8f9da10",
+      "evals/regresion.jsonl": "sha256:c357f68b660458ac585ded40536f0c1ad53ce8c41d72307a43a84712f2dda46b"
+    },
+    "modelo": "deepseek/deepseek-chat",
+    "seed": "no soportado por la superficie varianza medida en su lugar",
+    "replay_command": "python3 harness/runner.py replay --run RUN-3dfeb35a413b0c12"
+  }
+}

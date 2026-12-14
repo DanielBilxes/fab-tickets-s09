@@ -1,0 +1,19 @@
+{
+  "required": [
+    "ticket_id",
+    "categoria",
+    "brecha",
+    "estado"
+  ],
+  "allowed_categorias": [
+    "acceso",
+    "facturacion",
+    "otro",
+    "not_answerable"
+  ],
+  "allowed_estados": [
+    "completo",
+    "parcial_incompleto",
+    "cuarentena"
+  ]
+}

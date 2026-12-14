@@ -1,0 +1,87 @@
+{
+  "factory_id": "FAB-TICKETS",
+  "version": "0.1.0",
+  "nivel": "T0",
+  "purpose": "Clasificar 200 tickets en tres categorias cerradas o abstenerse declarando la brecha de evidencia.",
+  "componentes_incluidos": [
+    {
+      "id": "contrato_entrada_binario",
+      "capa": 0,
+      "falla_que_cierra": "Ingesta de tickets malformados, vacios o alterados sin verificacion de integridad.",
+      "exigido_por": "conjunto minimo",
+      "medicion": "Validacion de esquema de entrada y hash SHA-256 (Invariante I4)."
+    },
+    {
+      "id": "puerta_unica_y_resolutor",
+      "capa": 0,
+      "falla_que_cierra": "Ejecucion fuera de proyecto o inyecciones de prompt que alteran el lote completo.",
+      "exigido_por": "conjunto minimo",
+      "medicion": "Invariantes I1/I4 verificados y aislamiento en cuarentena de casos adversarios."
+    },
+    {
+      "id": "esquema_salida_bidireccional",
+      "capa": 0,
+      "falla_que_cierra": "Categorias inventadas o abstenciones sin especificar evidencia faltante.",
+      "exigido_por": "AC-01, AC-02",
+      "medicion": "100% de salidas validan contra schemas/ticket_out.schema.json."
+    },
+    {
+      "id": "limite_duro_presupuesto",
+      "capa": 0,
+      "falla_que_cierra": "Exceso de gasto USD o tiempo de ejecucion sin entrega parcial reanudable.",
+      "exigido_por": "AC-04",
+      "medicion": "Verificacion previa a cada llamada; detencion limpia <= 0.60 USD y <= 420s."
+    },
+    {
+      "id": "traza_por_iteracion",
+      "capa": 0,
+      "falla_que_cierra": "Perdida de auditoria o punto de reanudacion ante fallos o agotamiento.",
+      "exigido_por": "conjunto minimo",
+      "medicion": "Una linea JSONL escrita en TRACE/ por cada iteracion, incluso en fallo."
+    },
+    {
+      "id": "verificador_independiente",
+      "capa": 0,
+      "falla_que_cierra": "Dependencia del propio modelo generador para validar criterios de aceptacion.",
+      "exigido_por": "AC-01, AC-02, AC-03, AC-04",
+      "medicion": "Evaluacion determinista en Python en validators/rules.py."
+    }
+  ],
+  "componentes_evaluados_y_descartados": [
+    {
+      "id": "O-1_arquitectura_nueve_agentes",
+      "razon": "Falla pregunta de necesidad: que decision cambia (clasificacion simple de 1 paso no requiere 9 roles).",
+      "medicion_que_lo_reabre": "pass_hat_3 < 0.85 en evals/regresion.jsonl"
+    },
+    {
+      "id": "O-2_memoria_proyecto",
+      "razon": "Falla pregunta de necesidad: quien no la lee (el contrato es sin estado por ticket y el CSV no trae historial de usuario).",
+      "medicion_que_lo_reabre": "tasa_abstencion > 0.15 por falta de contexto de usuario recurrente"
+    },
+    {
+      "id": "O-3_indice_semantico",
+      "razon": "Falla pregunta de necesidad: que decision cambia (las 3 categorias estan cerradas y definidas en el prompt).",
+      "medicion_que_lo_reabre": "pass_at_1 < 0.85 por ambiguedad en limites de categoria"
+    },
+    {
+      "id": "O-4_verificador_adversarial",
+      "razon": "Falla pregunta de necesidad: que compuerta no cierra (el filtro determinista + esquema cerrado ya bloquean inyecciones).",
+      "medicion_que_lo_reabre": "tasa_exito_ataque > 0.0 en evals/adversario.jsonl"
+    },
+    {
+      "id": "O-5_quince_fases_canonicas",
+      "razon": "Falla pregunta de necesidad: quien no las lee (nivel T0 exige solo el ciclo minimo de 4 fases).",
+      "medicion_que_lo_reabre": "Fallo de auditoria o ascenso formal a nivel T1 por brecha de consistencia"
+    }
+  ],
+  "isolation_invariants": [
+    "I1",
+    "I4"
+  ],
+  "promotion_gate": {
+    "regression_suite": "evals/regresion.jsonl",
+    "min_pass_at_1": 0.95,
+    "min_pass_hat_3": 0.95,
+    "max_cost_regression_pct": 10
+  }
+}

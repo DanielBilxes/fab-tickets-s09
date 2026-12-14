@@ -1,0 +1,14 @@
+{
+  "max_cost_usd": 0.60,
+  "max_wall_clock_s": 420,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "pricing_date": "2026-12-14",
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "rates_per_1m_tokens_usd": {
+    "input_cache_miss": 0.30,
+    "input_cache_hit": 0.006,
+    "output": 1.20
+  },
+  "on_exhaustion": "stop_clean_save_partial_with_resume_cursor"
+}

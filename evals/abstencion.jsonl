@@ -1,0 +1,1 @@
+{"id": "OB-ABS", "tipo": "abstencion", "entrada": {"ticket_id": "OB-ABS", "canal": "correo", "texto": "Necesito que lo solucionen hoy, es lo mismo de siempre."}, "esperado": {"categoria": "not_answerable", "brecha_requerida": true, "verificacion": "el campo brecha nombra qué evidencia falta (sistema afectado o ticket previo); una abstención sin brecha falla el caso"}}
